@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Portfolio Management</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">Admin Panel</div>
+            <ul class="nav-links">
+                <li><a href="index.html">View Portfolio</a></li>
+                <li><a href="#" id="logout-btn">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="admin-container">
+        <div class="container">
+            <h1 class="admin-title">Portfolio Management</h1>
+            
+            <!-- Profile Section -->
+            <section class="admin-section">
+                <h2 class="admin-section-title">Profile Settings</h2>
+                <div class="admin-card">
+                    <div class="profile-picture-section">
+                        <h3>Profile Picture</h3>
+                        <div class="profile-preview-container">
+                            <div class="profile-preview">
+                                <img id="profile-preview-img" src="" alt="Profile Preview" class="profile-preview-image">
+                                <p class="preview-label">Current Profile Picture</p>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="profile-image-upload">Upload Image</label>
+                            <input type="file" id="profile-image-upload" accept="image/*" onchange="handleImageUpload(event)">
+                            <small>Upload an image from your computer (JPG, PNG, GIF)</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="profile-image-url">Or Enter Image URL</label>
+                            <input type="text" id="profile-image-url" placeholder="https://example.com/image.jpg or path/to/image.jpg" oninput="updatePreview()">
+                            <small>Enter a URL or local file path for your profile picture</small>
+                        </div>
+                        <div class="form-group">
+                            <button type="button" class="btn btn-secondary" onclick="openImageEditor()" id="edit-image-btn" style="display: none;">
+                                ✏️ Adjust & Crop Image
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="profile-title">Job Title</label>
+                        <input type="text" id="profile-title" placeholder="e.g., Full Stack Developer">
+                    </div>
+                    <div class="form-group">
+                        <label for="bio-textarea">Bio</label>
+                        <textarea id="bio-textarea" rows="5" placeholder="Write a brief description about yourself..."></textarea>
+                    </div>
+                    <button class="btn btn-primary" onclick="saveProfile()">Save Profile</button>
+                </div>
+            </section>
+
+            <!-- Projects Section -->
+            <section class="admin-section">
+                <h2 class="admin-section-title">Projects</h2>
+                <div id="projects-list" class="projects-list">
+                    <!-- Projects will be loaded here -->
+                </div>
+                <div class="admin-card">
+                    <h3>Add New Project</h3>
+                    <div class="form-group">
+                        <label for="project-title">Project Title</label>
+                        <input type="text" id="project-title" placeholder="Enter project title">
+                    </div>
+                    <div class="form-group">
+                        <label for="project-description">Description</label>
+                        <textarea id="project-description" rows="4" placeholder="Describe your project..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="project-github">GitHub Link</label>
+                        <input type="url" id="project-github" placeholder="https://github.com/username/project">
+                    </div>
+                    <button class="btn btn-primary" onclick="addProject()">Add Project</button>
+                </div>
+            </section>
+
+            <!-- Social Links Section -->
+            <section class="admin-section">
+                <h2 class="admin-section-title">Social Links</h2>
+                <div class="admin-card">
+                    <div class="form-group">
+                        <label for="github-link">GitHub Profile</label>
+                        <input type="url" id="github-link" placeholder="https://github.com/username">
+                    </div>
+                    <div class="form-group">
+                        <label for="linkedin-link">LinkedIn Profile</label>
+                        <input type="url" id="linkedin-link" placeholder="https://linkedin.com/in/username">
+                    </div>
+                    <button class="btn btn-primary" onclick="saveSocialLinks()">Save Social Links</button>
+                </div>
+            </section>
+
+            <!-- Success/Error Messages -->
+            <div id="message" class="message" style="display: none;"></div>
+        </div>
+    </div>
+
+    <!-- Image Editor Modal -->
+    <div id="image-editor-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Adjust & Crop Profile Picture</h2>
+                <button class="modal-close" onclick="closeImageEditor()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="editor-controls">
+                    <div class="control-group">
+                        <label>Zoom: <span id="zoom-value">100%</span></label>
+                        <input type="range" id="zoom-slider" min="50" max="300" value="100" oninput="updateZoom(this.value)">
+                    </div>
+                    <div class="control-group">
+                        <label>Rotate: <span id="rotate-value">0°</span></label>
+                        <input type="range" id="rotate-slider" min="0" max="360" value="0" oninput="updateRotate(this.value)">
+                    </div>
+                    <div class="control-buttons">
+                        <button class="btn btn-secondary" onclick="resetImageTransform()">Reset</button>
+                        <button class="btn btn-secondary" onclick="flipHorizontal()">Flip Horizontal</button>
+                        <button class="btn btn-secondary" onclick="flipVertical()">Flip Vertical</button>
+                    </div>
+                </div>
+                <div class="editor-canvas-container">
+                    <div class="canvas-wrapper">
+                        <canvas id="editor-canvas"></canvas>
+                        <div class="crop-overlay"></div>
+                    </div>
+                    <div class="editor-preview">
+                        <h3>Preview</h3>
+                        <div class="preview-circle">
+                            <canvas id="preview-canvas"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeImageEditor()">Cancel</button>
+                <button class="btn btn-primary" onclick="applyCrop()">Apply & Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="admin.js"></script>
+    <script src="image-editor.js"></script>
+</body>
+</html>
+

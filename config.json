@@ -1,0 +1,32 @@
+{
+  "profile": {
+    "name": "Muhammad Daniyal Khan",
+    "title": "Full Stack Developer",
+    "profileImage": "https://via.placeholder.com/400",
+    "bio": "I am a passionate full stack developer with expertise in modern web technologies. I love building scalable applications and solving complex problems. With a strong foundation in both frontend and backend development, I create seamless user experiences and robust server-side solutions."
+  },
+  "projects": [
+    {
+      "title": "E-Commerce Platform",
+      "description": "A full-featured e-commerce platform built with React and Node.js, featuring user authentication, payment integration, and admin dashboard.",
+      "githubLink": "https://github.com/username/ecommerce-platform"
+    },
+    {
+      "title": "Task Management App",
+      "description": "A collaborative task management application with real-time updates, drag-and-drop functionality, and team collaboration features.",
+      "githubLink": "https://github.com/username/task-manager"
+    },
+    {
+      "title": "Weather Dashboard",
+      "description": "A beautiful weather dashboard that displays current weather conditions and forecasts using weather API integration.",
+      "githubLink": "https://github.com/username/weather-dashboard"
+    }
+  ],
+  "socialLinks": {
+    "github": "https://github.com/username",
+    "linkedin": "https://linkedin.com/in/username"
+  }
+}
+
+
+
